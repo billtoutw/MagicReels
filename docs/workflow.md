@@ -8,7 +8,7 @@
 
 ## 2. 生成並確認聲音
 
-Apple Silicon Mac 按 [VoiceStudio 自動配音](voicestudio.md)使用本機後端、Qwen3-TTS 1.7B Base、參考錄音及逐字稿生成聲音。桌面版匯出的 WAV 請走 [外部音檔銜接](#external-audio-handoff)。先生成含人名、數字或問題詞的短段，試聽連讀、重音及前後語氣。短段確認後產生完整旁白。自動入口的 `generation-plan.json` 保存生成段落全文與數量，`audio-map.json` 保存各生成段的實際時間、正常稿、音檔與計畫雜湊。
+Apple Silicon Mac 按 [VoxCPM2 本機配音](voxcpm2.md)使用 jt-live-whisper、參考錄音及逐字稿生成聲音。其他桌面平台可將匯出的 WAV 接入 [外部音檔銜接](#external-audio-handoff)。先生成含人名、數字或問題詞的相鄰短段，試聽口音、讀法、停頓與語氣。短段確認後產生完整旁白。自動入口的 `generation-plan.json` 保存生成段落全文與數量，`audio-map.json` 保存各生成段的實際時間、正常稿、音檔與計畫雜湊。
 
 聽完完整音檔後，由製作者執行：
 

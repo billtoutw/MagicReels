@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "magicreels"
-version = "0.5.0"
+version = "0.6.0"
 description = "A reproducible Traditional Chinese article-to-reel production toolkit"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -24,6 +24,7 @@ voicestudio = ["mlx-audio==0.5.0", "mlx==0.32.4", "soundfile==0.14.0", "pyloudno
 magicreels = "magicreels.cli:main"
 magicreels-qwen = "magicreels.qwen:main"
 magicreels-voicestudio = "magicreels.voicestudio:main"
+magicreels-voxcpm2 = "magicreels.voxcpm2:main"
 
 [tool.setuptools]
 packages = ["magicreels"]

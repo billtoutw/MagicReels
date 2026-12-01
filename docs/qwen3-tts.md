@@ -2,7 +2,7 @@
 
 v0.4 使用 **Qwen3-TTS 1.7B Base（BF16）**，透過 **MLX Audio** 在 **Apple Silicon Mac 本機**生成音檔，搭配使用者的參考錄音與相符逐字稿複製聲線。入口是 `magicreels-qwen`，也可使用 `python -m magicreels.qwen`。
 
-新案的預設入口請見 [VoiceStudio 本機配音](voicestudio.md)。以下步驟可用於直接呼叫 MLX Audio 或重現既有 Qwen 配音。
+v0.6 新案的配音入口請見 [VoxCPM2 本機配音](voxcpm2.md)。以下步驟可用於直接呼叫 MLX Audio 或重現既有 Qwen 配音。
 
 ## 語意段落
 

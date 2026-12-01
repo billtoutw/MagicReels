@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-01
+
+- Add `magicreels-voxcpm2` for Apple Silicon, using the local jt-live-whisper v2.34.1 runtime and the pinned VoxCPM2 8-bit model.
+- Generate explicit semantic blocks, preserve PCM with 160 ms of silence between blocks, and save the display script, actual synthesis text, WAV, MP3, and MagicReels audio map.
+- Publish the approved 27-second Bill narration from the first two blocks of the original sample script alongside the workflow guide.
+- Keep the existing VoiceStudio, Qwen and BreezyVoice workflows and their example video available.
+
 ## 0.5.0 — 2026-11-19
 
 - Use VoiceStudio's local MLX Audio backend for automatic narration on Apple Silicon via `magicreels-voicestudio`, with the pinned Qwen3-TTS 1.7B Base BF16 model and user-supplied voice reference.
