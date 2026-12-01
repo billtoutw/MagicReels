@@ -13,13 +13,13 @@ https://github.com/billtoutw/MagicReels
 請先閱讀 README.md、AGENTS.md、docs/workflow.md 與 docs/voxcpm2.md，
 依照專案規則準備環境、腳本、配音、素材、字幕與配樂。
 Apple Silicon Mac 優先使用 jt-live-whisper 和 VoxCPM2 本機配音，搭配我的參考錄音與逐字稿。
-其他桌面平台可由 VoiceStudio 桌面版匯出 WAV，再接回音訊映射和字幕流程。
+Windows 或 Linux 依跨平台指南使用 jt-live-whisper 的 VoxCPM2，匯出 WAV 後接回音訊映射和字幕流程。
 我接著會提供文章及參考聲音；缺少必要資料時，請告訴我。
 請先讓我確認腳本、短段讀音與完整旁白，再合成影片，
 最後交付 MP4、繁中字幕、來源清單與驗證紀錄。
 ```
 
-AI 使用的環境需能下載專案並執行 Python／FFmpeg。準備乾淨錄音與相符逐字稿，並確認你有使用權。Apple Silicon Mac 可使用 [VoxCPM2 本機配音入口](docs/voxcpm2.md)，其他桌面平台可依下方 [VoiceStudio 跨平台配音](#cross-platform-audio)匯入 WAV。Pexels 金鑰按需要設在本機環境變數。首次安裝配音環境會下載模型。
+AI 使用的環境需能下載專案並執行 Python／FFmpeg。準備乾淨錄音與相符逐字稿，並確認你有使用權。依硬體選擇 [VoxCPM2 跨平台配音方式](#cross-platform-audio)。Pexels 金鑰按需要設在本機環境變數。首次安裝配音環境會下載模型。
 
 想先體驗成品，可以補一句「請先跑內附的完整示範」。示範已附旁白，能先確認剪輯與字幕環境。[代理工作規則](AGENTS.md)與 [VoxCPM2 配音指南](docs/voxcpm2.md)也可直接交給 AI 參考。
 
@@ -27,7 +27,7 @@ AI 使用的環境需能下載專案並執行 Python／FFmpeg。準備乾淨錄�
 
 MagicReels 是一套可重現、保留人工審核的製作工具包。從文章改寫提示詞開始，以 **jt-live-whisper 搭配 VoxCPM2 在 Mac 本機依參考聲線生成旁白**，編排素材與圖卡，輸出 1080 × 1920 影片及繁中字幕，再匯入配樂完成混音。
 
-Apple Silicon Mac 可使用 [`magicreels-voxcpm2`](docs/voxcpm2.md)。其他桌面平台可透過 [VoiceStudio 桌面版匯出 WAV](#cross-platform-audio)，接回相同的影片製作流程。[VoiceStudio 本機入口](docs/voicestudio.md)和 [`magicreels-qwen`](docs/qwen3-tts.md)也可用於重現既有配音。
+Apple Silicon Mac 可使用 [`magicreels-voxcpm2`](docs/voxcpm2.md)。其他桌面平台可依 [VoxCPM2 跨平台配音](#cross-platform-audio)匯出或匯入 WAV，接回相同的影片製作流程。
 
 v0.6.0 · Python 3.11+ · FFmpeg / libass · 本機 CLI
 
@@ -64,7 +64,7 @@ magicreels mix work/demo-film-v1/film.mp4 \
 | 步驟 | 操作與產出 | 人工確認 |
 | --- | --- | --- |
 | 1. 文章 → 腳本 | 將 [文章改寫提示詞](prompts/article-to-script.md) 與文章交給你使用的 LLM | 核對事實、正式名稱、主線與口白 |
-| 2. 腳本 → 聲音 | 使用 [VoxCPM2 本機配音](docs/voxcpm2.md)，或將 [桌面版 WAV](#cross-platform-audio)接入音訊映射 | 先聽相鄰短段，再聽完整音軌 |
+| 2. 腳本 → 聲音 | 依 [VoxCPM2 跨平台配音](#cross-platform-audio)生成旁白，將 WAV 接入音訊映射 | 先聽相鄰短段，再聽完整音軌 |
 | 3. 聲音 → 分鏡 | 複製示範的 `project.json`；依音訊段落安排圖卡、照片或影片 | 核對素材身分、來源與字幕斷行 |
 | 4. 合成 | `magicreels validate`，再執行 `magicreels render` | 手機尺寸檢查與完整觀看 |
 | 5. 音樂 → 完成 | 用 [配樂提示詞](prompts/music.md) 在 ElevenLabs 產生並下載音樂，執行 `magicreels mix` | 全片試聽人聲清晰度 |
@@ -93,21 +93,22 @@ Apple Silicon 本機配音使用 jt-live-whisper 的獨立環境與固定的 Vox
 <a id="voicebox"></a>
 <a id="cross-platform-audio"></a>
 
-### VoiceStudio 跨平台配音
+### VoxCPM2 跨平台配音
 
-從 [VoiceStudio 官方發行頁](https://github.com/debpalash/VoiceStudio/releases/latest)選擇對應系統與架構。下表依 VoiceStudio v0.5.8 的桌面安裝資訊整理。
+使用 jt-live-whisper，依硬體選擇 VoxCPM2 的合成位置。
 
-| 桌面平台 | VoiceStudio 安裝方式 | 配音方式 |
-| --- | --- | --- |
-| macOS（Apple Silicon） | ARM64 DMG。[安裝指南](https://github.com/debpalash/VoiceStudio/blob/v0.5.8/docs/install/macos.md) | 本機生成，可用 MagicReels 自動入口或桌面版匯出 WAV |
-| macOS（Intel） | x64 DMG。[安裝指南](https://github.com/debpalash/VoiceStudio/blob/v0.5.8/docs/install/macos.md) | 使用桌面介面，連至另一台相容電腦的 VoiceStudio 後端生成 |
-| Windows（x64） | x64 安裝程式。[安裝指南](https://github.com/debpalash/VoiceStudio/blob/v0.5.8/docs/install/windows.md) | 用相容的聲線複製引擎在桌面版生成並匯出 WAV |
-| Windows（ARM64） | ARM64 實驗版安裝程式。[發行頁](https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8) | 先確認所選引擎可安裝和生成，再匯出 WAV |
-| Linux（x64） | AppImage 或 `.deb`。[安裝指南](https://github.com/debpalash/VoiceStudio/blob/v0.5.8/docs/install/linux.md) | 用相容的聲線複製引擎在桌面版生成並匯出 WAV |
+| 平台 | 合成方式 |
+| --- | --- |
+| macOS（Apple Silicon） | 以 `magicreels-voxcpm2` 在本機使用 MLX 8-bit，直接輸出 WAV 及音訊映射。 |
+| Windows ＋ NVIDIA | 使用 jt-live-whisper 本機 CUDA BF16（上游 beta），再匯出 WAV。 |
+| Linux ＋ NVIDIA | 使用自架的 jt-live-whisper GPU 後端，以 CUDA BF16 合成並匯出 WAV。 |
+| Intel Mac 或欠缺相容 GPU 的電腦 | 由相容的電腦合成，或連線到自架 GPU 後端，再接回 WAV。 |
 
-桌面版可用的聲線複製引擎及硬體加速取決於平台、驅動及所安裝的模型。先用有權使用的參考錄音與逐字稿試聽短段，再生成完整旁白，建議匯出 24-bit PCM WAV。[VoiceStudio 引擎清單](https://github.com/debpalash/VoiceStudio/blob/v0.5.8/docs/feature-catalog.md) · [WAV 設定](https://github.com/debpalash/VoiceStudio/blob/v0.5.8/docs/audio-quality.md)
+先用有權使用的參考錄音與逐字稿試聽相鄰短段。完成後依 [外部 WAV 銜接](docs/workflow.md#external-audio-handoff)建立 `audio-map.json` 和核准紀錄，再接回字幕、分鏡與合成。跨平台剪輯可直接使用同一份已核准的 WAV，保留原有聲線與停頓。
 
-桌面版 WAV 由製作者或程式代理按 [外部音檔銜接](docs/workflow.md#external-audio-handoff)建立 `audio-map.json` 與核准紀錄，再接回字幕、分鏡、合成及混音。MagicReels 的自動配音實測範圍為 Apple Silicon，各桌面平台的完整流程仍待實機驗證。
+MagicReels 的自動配音實測範圍為 Apple Silicon。Windows 與 Linux 的合成路徑依上游支援列出，完整製片流程仍待實機驗證。[跨平台安裝及匯出步驟](docs/voxcpm2.md#cross-platform-tts)
+
+重現既有專案時，可參考 [v0.5 VoiceStudio 跨平台指引](https://github.com/billtoutw/MagicReels/blob/v0.5.0/README.md#cross-platform-audio) 或 [Qwen 配音指南](docs/qwen3-tts.md)。
 
 ### 固定版型
 

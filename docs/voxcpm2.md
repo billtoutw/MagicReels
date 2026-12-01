@@ -1,6 +1,6 @@
 # jt-live-whisper 與 VoxCPM2 本機配音
 
-MagicReels v0.6.0 的 Apple Silicon 配音入口使用 [jt-live-whisper v2.34.1](https://github.com/jasoncheng7115/jt-live-whisper/tree/v2.34.1) 及 [VoxCPM2 8-bit](https://huggingface.co/mlx-community/VoxCPM2-8bit/tree/d52725898a0675703f7f9ddc5a4d1a3cdbb99032)，固定 10 步、原速。準備 Apple Silicon Mac、16 GB 以上記憶體、FFmpeg，以及你有權使用的乾淨參考錄音與相符逐字稿。剪輯與字幕也可在其他平台依 [外部音檔銜接](workflow.md#external-audio-handoff)處理。
+MagicReels v0.6.0 的 Apple Silicon 配音入口使用 [jt-live-whisper v2.34.1](https://github.com/jasoncheng7115/jt-live-whisper/tree/v2.34.1) 及 [VoxCPM2 8-bit](https://huggingface.co/mlx-community/VoxCPM2-8bit/tree/d52725898a0675703f7f9ddc5a4d1a3cdbb99032)，固定 10 步、原速。準備 Apple Silicon Mac、16 GB 以上記憶體、FFmpeg，以及你有權使用的乾淨參考錄音與相符逐字稿。Windows、Linux 及其他硬體請看 [跨平台配音與 WAV 匯出](#cross-platform-tts)。
 
 ## 安裝與匯入聲音
 
@@ -47,6 +47,18 @@ VOXCPM2="$JTLW_ROOT/venv/bin/magicreels-voxcpm2"
 先試聽音色、台灣華語口音、正式名稱、數字讀法與段落銜接。短段核准後，可用全稿與原段落計畫輸出新版完整旁白。需要保留已核准的試聽 PCM 時，只生成其餘段落，再按 [音檔銜接](workflow.md#external-audio-handoff)組裝。若只需調整停頓，剪修段間純靜音並保留口白樣本。
 
 輸出包含正常稿 `display-script.txt`、實際送入模型的 `synthesis-input.txt`、分段音檔、`narration.wav`、`narration.mp3` 及 `audio-map.json`。WAV 為 48 kHz／16-bit 單聲道 PCM。CLI 在段落之間插入 160 ms 數位靜音，保留各段實際音訊。試聽完整旁白後依 [製作指南](workflow.md#2-生成並確認聲音)保存核准，再按實際音訊對齊字幕。
+
+<a id="cross-platform-tts"></a>
+
+## 跨平台配音與 WAV 匯出
+
+- **Windows ＋ NVIDIA**：依 [jt-live-whisper 的安裝說明](https://jasoncheng7115.github.io/jt-live-whisper/sop.html)在安裝目錄執行 `.\install.ps1 -LocalTTS`。上游支援本機 CUDA BF16（beta），建議有 8 GB 以上顯示記憶體，驅動須支援 CUDA 12.8 以上。語音合成的位置選「本機（NVIDIA 顯示卡，beta）」。
+- **Linux ＋ NVIDIA**：依同一份上游說明啟用自架 GPU 伺服器的文字轉語音，合成位置選 GPU 伺服器，模型選 VoxCPM2。此路徑使用 CUDA BF16。
+- **Intel Mac 或欠缺相容 GPU 的電腦**：可以讓相容的電腦合成後帶回 WAV，也可連線到自架 jt-live-whisper GPU 後端。
+
+在 jt-live-whisper 匯入已授權的參考錄音與逐字稿，選定 VoxCPM2 及該聲音。先按語意準備相鄰短段，用「文字轉語音檔」輸出 WAV 試聽。確認後生成旁白，保留正常稿與已核准音檔，按 [外部 WAV 銜接](workflow.md#external-audio-handoff)接回 MagicReels。跨平台使用同一份已核准的 WAV，可保留該版本的音色、停頓和音訊樣本。
+
+Windows 與 Linux 的合成方式依上游支援列出。MagicReels 的 `magicreels-voxcpm2` 自動入口已在 Apple Silicon 實測，Windows 與 Linux 的完整流程仍待實機驗證。
 
 ## 公開試聽
 

@@ -8,7 +8,7 @@
 
 ## 2. 生成並確認聲音
 
-Apple Silicon Mac 按 [VoxCPM2 本機配音](voxcpm2.md)使用 jt-live-whisper、參考錄音及逐字稿生成聲音。其他桌面平台可將匯出的 WAV 接入 [外部音檔銜接](#external-audio-handoff)。先生成含人名、數字或問題詞的相鄰短段，試聽口音、讀法、停頓與語氣。短段確認後產生完整旁白。自動入口的 `generation-plan.json` 保存生成段落全文與數量，`audio-map.json` 保存各生成段的實際時間、正常稿、音檔與計畫雜湊。
+Apple Silicon Mac 按 [VoxCPM2 本機配音](voxcpm2.md)使用 jt-live-whisper、參考錄音及逐字稿生成聲音。其他桌面平台依 [VoxCPM2 跨平台配音](voxcpm2.md#cross-platform-tts)生成或取得 WAV，再接入 [外部音檔銜接](#external-audio-handoff)。先生成含人名、數字或問題詞的相鄰短段，試聽口音、讀法、停頓與語氣。短段確認後產生完整旁白。自動入口的 `generation-plan.json` 保存生成段落全文與數量，`audio-map.json` 保存各生成段的實際時間、正常稿、音檔與計畫雜湊。
 
 聽完完整音檔後，由製作者執行：
 
@@ -31,9 +31,9 @@ magicreels transcribe work/my-reel/voice/narration.wav --out work/my-reel/asr-v1
 <a id="voicebox-handoff"></a>
 <a id="external-audio-handoff"></a>
 
-### VoiceStudio 桌面版與外部音檔銜接
+### 跨平台與外部 WAV 銜接
 
-參考 [VoiceStudio 安裝選項](../README.md#cross-platform-audio)，使用有權使用的參考錄音和相符逐字稿生成旁白。先試聽短段及完整稿，再匯出 WAV，將音檔、正常稿與合成稿放在新的 `work/<片名>/` 版本目錄。
+從 jt-live-whisper 匯出 PCM WAV，或在製片電腦上使用已核准的 VoxCPM2 WAV。將音檔、正常稿和可取得的合成稿放進新的 `work/<片名>/` 版本目錄。有既存的 `audio-map.json` 與核准檔時，可一起移轉；核對檔案的相對路徑與雜湊後接續製片。
 
 由製作者或程式代理依實際音檔整理音訊映射。
 
@@ -41,7 +41,7 @@ magicreels transcribe work/my-reel/voice/narration.wav --out work/my-reel/asr-v1
 2. 在新的輸出目錄建立 `raw/`，將依序排列的音檔、對應正常稿及輸出目錄傳入 `magicreels.tts.assemble(..., preserve_pcm=True)`。此模式保留輸入 PCM，將回傳的音訊清單保存為 `audio-map.json`。
 3. 試聽完整音軌後，以 `magicreels approve-audio` 記錄該版的核准，再將音訊清單與核准檔填入 `project.json`。
 
-這條跨平台路徑採桌面版匯出和既有音檔組裝。各桌面平台的完整流程仍待實機驗證。
+這條跨平台路徑透過 WAV 銜接旁白與製片。各桌面平台的完整流程仍待實機驗證。
 
 ## 3. 編排畫面與字幕
 
